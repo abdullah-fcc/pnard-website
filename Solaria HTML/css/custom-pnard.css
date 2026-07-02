@@ -1,0 +1,27 @@
+/* PNARD homepage overrides — loaded after style.css, never edit style.css directly */
+
+:root {
+  --bg-light: #F3F8F5;
+}
+
+/* White backdrop chip behind the PNARD logo wherever it sits on a dark/green
+   background (header is always dark-translucent in this template, footer and
+   the mobile overlay panel default to --bg-dark-2) */
+.logo-chip {
+  display: inline-block;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 16px;
+  line-height: 0;
+}
+
+#logo .logo-chip img {
+  height: 36px;
+  width: auto;
+}
+
+footer .logo-chip img,
+#extra-content .logo-chip img {
+  height: 44px;
+  width: auto;
+}
