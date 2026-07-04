@@ -1,7 +1,7 @@
 $(function(){
     $('.de-marquee-list').marquee({
         direction: 'left',
-        duration: 60000,
+        duration: 28000,
         gap: 0,
         delayBeforeStart: 0,
         duplicated: true,

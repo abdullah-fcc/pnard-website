@@ -25,3 +25,29 @@ footer .logo-chip img,
   height: 44px;
   width: auto;
 }
+
+/* Partner logo marquee (Trusted By & Collaborating With) */
+.partner-logo-track {
+  overflow: hidden;
+}
+
+.partner-logo {
+  height: 64px;
+  padding: 0 2.5rem;
+}
+
+.partner-logo img {
+  height: 100%;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.55;
+  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+}
+
+.partner-logo img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
