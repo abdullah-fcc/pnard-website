@@ -719,3 +719,100 @@ footer p.fs-14 {
     margin-bottom: 30px;
   }
 }
+
+/* Portfolio detail pages — "Reports & Documents" download cards. Same
+   minimal bordered-card language as .advisory-area-card, plus a file-type
+   icon and a size/pages meta line above the download link. */
+.report-card {
+  height: 100%;
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 1px solid rgba(26, 61, 43, .1);
+  border-radius: 12px;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.report-card:hover {
+  border-color: rgba(82, 183, 136, .4);
+  box-shadow: 0 16px 36px rgba(26, 61, 43, .08);
+}
+
+.report-card .report-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--bg-light);
+  color: var(--primary-color);
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.report-card h4 {
+  margin-bottom: 8px;
+}
+
+.report-card p {
+  color: var(--body-font-color);
+}
+
+.report-card .report-meta {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--body-font-color);
+  opacity: .6;
+  margin: 10px 0 14px;
+}
+
+.report-card .report-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--heading-font-color);
+  text-decoration: none;
+}
+
+.report-card .report-download:hover {
+  color: var(--primary-color);
+}
+
+/* "Media & Recognition" external-link row on the ADPC pilot page */
+.media-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.media-links li {
+  border-bottom: 1px solid rgba(26, 61, 43, .1);
+}
+
+.media-links li:first-child {
+  border-top: 1px solid rgba(26, 61, 43, .1);
+}
+
+.media-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 4px;
+  color: var(--heading-font-color);
+  text-decoration: none;
+}
+
+.media-links a:hover {
+  color: var(--primary-color);
+}
+
+.media-links .media-link-label small {
+  display: block;
+  opacity: .6;
+  font-weight: 400;
+}
