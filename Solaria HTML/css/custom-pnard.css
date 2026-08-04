@@ -632,3 +632,90 @@ footer p.fs-14 {
     font-size: 18px;
   }
 }
+
+/* index.html — hero: second/overlapping visual is deliberately oversized
+   (115% width, no max-width) to bleed past its column on desktop. Base rule
+   here so the phone override below can shrink it back to fit instead of
+   fighting an inline style. */
+.hero-visual-secondary {
+  width: 115%;
+  max-width: none;
+}
+
+/* index.html — "Turning Evidence Into Action" visual: image + offset thumb
+   + the "250+ Farmers Supported" badge, all overlapping via negative
+   margins. Base rules here (previously inline) so phone can tone them down. */
+.home-visual-stack {
+  margin: 2rem 2rem 2.5rem 2.5rem;
+}
+
+.home-visual-thumb {
+  margin: -2rem 0 0 -2.5rem;
+}
+
+.home-stat-badge {
+  margin: 0 -2rem -1.5rem 0;
+}
+
+@media (max-width: 767px) {
+  /* Hero — the overlapping second visual otherwise overflows the viewport
+     on phones since its column becomes full-width there. */
+  .hero-visual-secondary {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* "Trusted By & Collaborating With" logos — scale down for phones */
+  .partner-logo {
+    height: 36px;
+    padding: 0 1.25rem;
+  }
+
+  /* "Turning Evidence Into Action" visual — smaller overlap offsets so
+     nothing bleeds past the (now full-width) column on phones */
+  .home-visual-stack {
+    margin: 1.25rem 1rem 1.5rem 1.25rem;
+  }
+
+  .home-visual-thumb {
+    margin: -1rem 0 0 -1.25rem;
+  }
+
+  /* "250+ Farmers Supported" badge — was sized for the desktop overlap,
+     way too large relative to a phone-width visual */
+  .home-stat-badge {
+    padding: .75rem !important;
+    margin: 0 -1rem -.75rem 0;
+  }
+
+  .home-stat-badge .fs-72 {
+    font-size: 36px;
+  }
+
+  .home-stat-badge .fs-16 {
+    font-size: 13px;
+  }
+
+  /* "Why Partner With PNARD" visual — "5+ Years" badge was sized for the
+     desktop overlap and crowds the (now full-width) images on phones */
+  .why-stat-badge.w-200px {
+    width: 130px;
+  }
+
+  .why-stat-badge.p-4 {
+    padding: .75rem !important;
+  }
+
+  .why-stat-badge h2 {
+    font-size: 20px;
+  }
+
+  .why-stat-badge p {
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+
+  .why-visual-stack {
+    margin-bottom: 30px;
+  }
+}
