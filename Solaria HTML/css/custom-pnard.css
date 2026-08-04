@@ -51,3 +51,62 @@ footer .logo-chip img,
   opacity: 1;
   transform: scale(1.05);
 }
+
+/* Portfolio carousel nav — circular chevron buttons, top-right of the slider */
+.owl-custom-nav.nav-top-right {
+  /* positioning context only — must stay in normal flow so the nested
+     owl-carousel keeps measuring against the real container width */
+  position: relative;
+}
+
+.owl-custom-nav.nav-top-right .btn-prev,
+.owl-custom-nav.nav-top-right .btn-next {
+  position: absolute;
+  top: 24px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .5);
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.owl-custom-nav.nav-top-right .btn-next {
+  right: 24px;
+}
+
+.owl-custom-nav.nav-top-right .btn-prev {
+  right: 82px;
+}
+
+.owl-custom-nav.nav-top-right .btn-prev:hover,
+.owl-custom-nav.nav-top-right .btn-next:hover {
+  background: rgba(255, 255, 255, .15);
+  border-color: rgba(255, 255, 255, .9);
+}
+
+.owl-custom-nav.nav-top-right .btn-prev:before,
+.owl-custom-nav.nav-top-right .btn-next:before {
+  display: block;
+  font-family: "FontAwesome";
+  width: auto;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+}
+
+.owl-custom-nav.nav-top-right .btn-prev:before {
+  content: "\f104";
+}
+
+.owl-custom-nav.nav-top-right .btn-next:before {
+  content: "\f105";
+}
