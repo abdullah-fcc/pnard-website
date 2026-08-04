@@ -816,3 +816,41 @@ footer p.fs-14 {
   opacity: .6;
   font-weight: 400;
 }
+
+/* Header nav — tablet/small-laptop pinch point. The desktop nav (7 items:
+   Home, About, Services, Portfolio, Products, Partnership, Area of Impact)
+   only switches to the hamburger menu below 993px (template default), but
+   at 993–1199px the .container is just 960px wide, too narrow to fit the
+   logo + all 7 items (at their default 16px/600-weight/30px-gap sizing) +
+   the "Partner With Us" button + hamburger on one line. The nav wraps, and
+   because the header floats absolutely over the hero, that wrapped line
+   has nowhere reserved and overlaps the hero text underneath instead of
+   pushing it down. Tighten spacing/sizing only in this band — the <993px
+   mobile menu and the >=1200px full desktop nav are untouched. */
+@media (min-width: 993px) and (max-width: 1199px) {
+  #mainmenu {
+    font-size: 12px;
+  }
+
+  #mainmenu > li {
+    margin-right: 14px;
+  }
+
+  #mainmenu > li > a {
+    font-size: 13px;
+  }
+
+  #logo .logo-chip {
+    padding: 6px 10px;
+  }
+
+  .menu_side_area {
+    margin-left: 12px;
+  }
+
+  .menu_side_area .btn-main {
+    padding: 10px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
