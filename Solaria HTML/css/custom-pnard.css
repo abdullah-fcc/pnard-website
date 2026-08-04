@@ -829,28 +829,37 @@ footer p.fs-14 {
    mobile menu and the >=1200px full desktop nav are untouched. */
 @media (min-width: 993px) and (max-width: 1199px) {
   #mainmenu {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   #mainmenu > li {
-    margin-right: 14px;
+    margin-right: 6px;
   }
 
   #mainmenu > li > a {
-    font-size: 13px;
+    font-size: 11px;
+    padding-right: 2px;
+  }
+
+  #mainmenu > li.has-child:after {
+    padding-left: 2px;
   }
 
   #logo .logo-chip {
-    padding: 6px 10px;
+    padding: 4px 6px;
+  }
+
+  #logo .logo-chip img {
+    height: 26px;
   }
 
   .menu_side_area {
-    margin-left: 12px;
+    margin-left: 6px;
   }
 
   .menu_side_area .btn-main {
-    padding: 10px 16px;
-    font-size: 13px;
+    padding: 8px 12px;
+    font-size: 12px;
     white-space: nowrap;
   }
 }
