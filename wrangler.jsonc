@@ -1,0 +1,8 @@
+{
+  "name": "pnard-website",
+  "compatibility_date": "2026-08-04",
+  "assets": {
+    "directory": "./Solaria HTML",
+    "not_found_handling": "404-page"
+  }
+}
