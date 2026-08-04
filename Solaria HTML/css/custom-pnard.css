@@ -14,6 +14,7 @@ body {
   overflow-x: clip;
 }
 
+
 /* White backdrop chip behind the PNARD logo wherever it sits on a dark/green
    background (header is always dark-translucent in this template, footer and
    the mobile overlay panel default to --bg-dark-2) */
@@ -193,7 +194,7 @@ footer p.fs-14 {
   display: flex;
   align-items: center;
   gap: 28px;
-  min-height: 190px;
+  min-height: 340px;
   padding: 38px 0;
   border-bottom: 1px solid rgba(255, 255, 255, .12);
   text-decoration: none;
@@ -284,5 +285,186 @@ footer p.fs-14 {
   .services-row-thumb {
     width: 70px;
     height: 52px;
+  }
+}
+
+/* About page — services stack: pinned intro on the left; on the right,
+   js/custom-about-services.js ports the "ScrollStack" pattern (Lenis-driven
+   scroll, cards pin in place and cascade behind each other as the next one
+   rises up and covers it). Card style follows shadcn/reui's "card-18"
+   pattern (bordered card, label header strip, body, text link) — no icons,
+   kept deliberately minimal. */
+.about-services-stack-section {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.about-services-sticky {
+  position: sticky;
+  top: 140px;
+}
+
+.about-services-stack-list {
+  position: relative;
+}
+
+.about-services-stack-end {
+  height: 1px;
+  /* Reserves enough room after the last card for its "frozen" post-release
+     offset to fully scroll out of view before the CTA/footer appear —
+     without this the last card is orphaned, still floating over the next
+     section because the page runs out of scroll height first. */
+  margin-top: 560px;
+}
+
+.about-service-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid rgba(26, 61, 43, .1);
+  border-radius: 12px;
+  overflow: hidden;
+  transform-origin: top center;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 16px rgba(26, 61, 43, .05);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.about-service-card.is-active {
+  z-index: 2;
+  border-color: rgba(82, 183, 136, .45);
+  box-shadow: 0 20px 48px rgba(26, 61, 43, .12);
+}
+
+.about-service-card-header {
+  padding: 16px 28px;
+  border-bottom: 1px solid rgba(26, 61, 43, .1);
+}
+
+.about-service-card-header span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--heading-font-color);
+}
+
+.about-service-card-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.about-service-card-body h4 {
+  margin-bottom: 14px;
+}
+
+.about-service-card-body p {
+  color: var(--body-font-color);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.about-service-card-link {
+  margin-top: auto;
+  padding-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.about-service-card-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 991px) {
+  .about-services-sticky {
+    position: relative;
+    top: 0;
+    margin-bottom: 30px;
+  }
+
+  .about-services-stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-service-card {
+    margin-bottom: 0 !important;
+    transform: none !important;
+  }
+
+  .about-services-stack-end {
+    display: none;
+  }
+}
+
+/* service-farmer-advisory.html — "Key Advisory Areas": plain minimal cards,
+   no icon badges. */
+.advisory-area-card {
+  height: 100%;
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 1px solid rgba(26, 61, 43, .1);
+  border-radius: 12px;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.advisory-area-card:hover {
+  border-color: rgba(82, 183, 136, .4);
+  box-shadow: 0 16px 36px rgba(26, 61, 43, .08);
+}
+
+.advisory-area-card h4 {
+  margin-bottom: 10px;
+}
+
+.advisory-area-card p {
+  color: var(--body-font-color);
+}
+
+/* service-farmer-advisory.html — "Delivery Approach": numbered timeline,
+   no icons. A connecting line runs behind each marker; markers sit above it
+   on a solid background so the line reads as passing "through" the row. */
+.advisory-timeline-step {
+  position: relative;
+  text-align: center;
+}
+
+.advisory-timeline-marker {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.advisory-timeline-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 2px;
+  background: rgba(26, 61, 43, .15);
+}
+
+@media (max-width: 767px) {
+  .advisory-timeline-step:not(:last-child)::after {
+    display: none;
   }
 }
