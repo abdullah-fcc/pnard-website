@@ -8,6 +8,17 @@
 
     var rtl_mode = 'off'; // on - for enable RTL, off - for deactive RTL
     var preloader = 'on'; // on - for enable preloader, off - for disable preloader
+
+    // Safety net: the loader is also hidden on window "load" further down,
+    // but that event waits for every last request on the page (JS bundles,
+    // web fonts, footer images...) which can stall for seconds on a slow
+    // mobile connection. Never let the full-screen overlay block the page
+    // longer than this, even if "load" hasn't fired yet.
+    if (preloader === 'on') {
+        setTimeout(function() {
+            jQuery('#de-loader').fadeOut(500);
+        }, 1500);
+    }
     var header_autoshow = "on"; // on - for enable fixed header, off - for disable fixed header
     var topbar = "on"; // on - for enable fixed topbar, off - for disable fixed topbar
     var show_scroll_to_top = "on"; // on - for enable scroll to top button
