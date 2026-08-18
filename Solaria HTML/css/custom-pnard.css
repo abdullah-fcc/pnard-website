@@ -633,6 +633,192 @@ footer p.fs-14 {
   }
 }
 
+/* Lightbox photo gallery (product & case-study pages) — pairs with the
+   theme's built-in `.images-group` magnificPopup delegate in designesia.js */
+.gallery-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--bg-light);
+  aspect-ratio: 4 / 3.3;
+}
+
+.gallery-photo-small {
+  aspect-ratio: 16 / 8.4;
+}
+
+.gallery-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.gallery-photo:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-photo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: linear-gradient(0deg, rgba(8,20,14,.75) 0%, rgba(8,20,14,0) 55%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.gallery-photo:hover .gallery-photo-overlay {
+  opacity: 1;
+}
+
+.gallery-photo-caption {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: .01em;
+}
+
+.gallery-photo-zoom-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: var(--heading-font-color);
+  font-size: 15px;
+}
+
+@media (max-width: 575px) {
+  .gallery-photo-overlay {
+    opacity: 1;
+    background: linear-gradient(0deg, rgba(8,20,14,.7) 0%, rgba(8,20,14,0) 65%);
+  }
+}
+
+/* Video poster — click-to-play card that opens a YouTube video in the
+   theme's built-in `.popup-youtube` magnificPopup iframe lightbox. */
+.video-poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-light);
+}
+
+.video-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.video-poster:hover img {
+  transform: scale(1.05);
+}
+
+.video-poster-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(0deg, rgba(8,20,14,.6) 0%, rgba(8,20,14,0) 60%);
+}
+
+.video-poster-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 26px;
+  box-shadow: 0 8px 28px rgba(8, 20, 14, .35);
+  transition: transform .3s ease, background .3s ease;
+}
+
+.video-poster-play i {
+  margin-left: 4px;
+}
+
+.video-poster:hover .video-poster-play {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, .3);
+}
+
+.video-poster-caption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 575px) {
+  .video-poster-play {
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+  }
+}
+
+/* Video modal — blurred, darkened backdrop + frosted close button, scoped
+   to the popup-youtube/vimeo/gmaps iframe lightbox only (mainClass:
+   'mfp-fade' in designesia.js) so it never touches the photo gallery
+   lightbox, which shares the same Magnific Popup instance but doesn't set
+   a mainClass. */
+.mfp-bg.mfp-fade {
+  background: rgba(8, 20, 14, .85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.mfp-bg.mfp-fade.mfp-ready {
+  opacity: 1;
+}
+
+.mfp-iframe-holder .mfp-close {
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  padding: 0;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(8, 20, 14, .4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 1;
+  font-size: 20px;
+  z-index: 3;
+  transition: background .25s ease;
+}
+
+.mfp-iframe-holder .mfp-close:hover {
+  background: rgba(8, 20, 14, .6);
+}
+
 /* index.html — hero: second/overlapping visual is deliberately oversized
    (115% width, no max-width) to bleed past its column on desktop. Base rule
    here so the phone override below can shrink it back to fit instead of
